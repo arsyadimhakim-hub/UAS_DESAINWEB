@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card â€” STIBIS Academic &amp; Business Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Card</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Kartu serbaguna dengan sudut membulat 12px dan bayangan lembut untuk berita, program studi, fasilitas, dan startup inkubator.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">elevated</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Kartu informasi standar dengan foto sampul, lencana kategori, dan ringkasan isi tanpa tombol footer.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm overflow-hidden flex flex-col"
+      >
+        <div class="aspect-video w-full bg-light-surface-container overflow-hidden">
+          <div class="w-full h-full flex items-center justify-center text-light-outline">
+            <span class="material-symbols-outlined text-[40px]">image</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col gap-3">
+          <header class="flex flex-col gap-1">
+            <p class="font-label text-label-md text-light-primary" data-design-text-token="label-md">24 Oktober 2026</p>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">STIBIS Gelar Expo Kewirausahaan Mahasiswa 2026</h3>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Lebih dari 35 tim startup binaan memamerkan inovasi kuliner, teknologi, dan fesyen kepada investor mitra.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">action</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Kartu dengan area aksi eksplisit di bagian bawah untuk mengarahkan pengguna ke halaman detail.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm p-6 flex flex-col justify-between gap-4"
+      >
+        <div class="flex flex-col gap-2">
+          <header class="flex flex-col gap-1">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">S1 Bisnis Digital</h3>
+            <p class="font-body text-body-sm text-light-primary font-semibold" data-design-text-token="body-sm">Akreditasi Unggul</p>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Memadukan strategi manajemen modern, analitika data, dan pengembangan produk digital.</p>
+        </div>
+        <footer class="pt-2 border-t border-light-outline-variant/60">
+          <a href="#detail" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
+            <span data-design-text-token="label-lg">Pelajari Kurikulum</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">interactive</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Kartu interaktif penuh untuk daftar startup di Inkubator Bisnis agar mudah diklik menuju detail startup.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#startup-detail"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="group rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm overflow-hidden flex flex-col transition-shadow duration-state-change hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+      >
+        <div class="aspect-video w-full bg-light-surface-container flex items-center justify-center text-light-outline">
+          <span class="material-symbols-outlined text-[40px]">storefront</span>
+        </div>
+        <div class="p-5 flex flex-col gap-2">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Kopi Tani Nusantara</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Founder: Raka Pratama</p>
+            </div>
+            <span class="rounded-full bg-light-secondary-container px-3 py-1 font-label text-label-sm text-light-on-secondary-container" data-design-text-token="label-sm">Kuliner</span>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Platform kemitraan kopi sangrai langsung dari petani Jawa Barat untuk kafe lokal.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</body>
+</html>

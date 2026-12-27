@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table â€” STIBIS Academic &amp; Business Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Table</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Tabel data bersih untuk aktivitas terbaru di Dashboard Admin dan pengelolaan daftar Startup, Berita, serta Pengumuman.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">standard</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Tabel baca-saja untuk ringkasan aktivitas terbaru di dashboard admin.
+    </p>
+    <div class="w-full">
+      <!-- COMPONENT: table-standard -->
+      <div
+        data-component-id="table-standard"
+        data-component-type="table"
+        data-component-variant="standard"
+        class="w-full overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface shadow-sm"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                <span data-design-text-token="label-md">Aktivitas</span>
+              </th>
+              <th scope="col" class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                <span data-design-text-token="label-md">Pengguna</span>
+              </th>
+              <th scope="col" class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                <span data-design-text-token="label-md">Tanggal</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant/60">
+            <tr class="hover:bg-light-surface-container-low/60 transition-colors">
+              <td class="px-5 py-4 font-body text-body-md text-light-on-surface">
+                <span data-design-text-token="body-md">Menambahkan startup Kopi Tani Nusantara</span>
+              </td>
+              <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant">
+                <span data-design-text-token="body-md">Dr. Hendra Wijaya</span>
+              </td>
+              <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant tabular-nums">
+                <span data-design-text-token="body-md">24 Okt 2026</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda (Mobile) â€” Sekolah Tinggi Bisnis (STIBIS)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Mobile Navbar with Hamburger -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant shadow-sm">
+    <div class="px-4 h-16 flex items-center justify-between gap-3">
+      <a href="#beranda" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-[20px]">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-primary leading-tight">STIBIS</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant leading-tight">Sekolah Tinggi Bisnis</span>
+        </div>
+      </a>
+      <button
+        id="mobile-menu-btn"
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface"
+      >
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+    </div>
+    <nav id="mobile-nav-drawer" aria-label="Navigasi Seluler" hidden class="bg-light-surface border-t border-light-outline-variant px-4 py-3 flex flex-col gap-1">
+      <a href="#beranda" aria-current="page" class="px-3 py-2.5 rounded bg-light-primary-container font-label text-label-lg text-light-primary">Beranda</a>
+      <a href="#profil" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Profil</a>
+      <a href="#program-studi" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Program Studi</a>
+      <a href="#fasilitas" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Fasilitas</a>
+      <a href="#berita" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Berita</a>
+      <a href="#pengumuman" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Pengumuman</a>
+      <a href="#inkubator" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Inkubator Bisnis</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Mobile -->
+    <section id="beranda" class="bg-light-surface border-b border-light-outline-variant/60 px-4 py-8 flex flex-col gap-6">
+      <div class="rounded-md overflow-hidden shadow-sm border border-light-outline-variant/60 aspect-video bg-light-surface-container">
+        <img src="../../images/campus_hero.jpg" alt="Gedung Kampus Utama Sekolah Tinggi Bisnis (STIBIS)" class="w-full h-full object-cover">
+      </div>
+      <div class="flex flex-col gap-4">
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface text-balance">
+          Mencetak Pemimpin dan Wirausahawan Masa Depan
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Pendidikan bisnis terapan berbasis industri, riset manajemen modern, dan inkubator startup mahasiswa.
+        </p>
+        <div class="flex flex-col gap-3 pt-1">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded bg-light-primary px-5 py-3 text-light-on-primary shadow-sm">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Daftar Sekarang</span>
+          </button>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded bg-light-secondary px-5 py-3 text-light-on-secondary shadow-sm">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Inkubator</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sambutan Ketua -->
+    <section id="profil" class="px-4 py-8">
+      <div class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm p-5 flex flex-col gap-4">
+        <div class="flex items-center gap-4">
+          <img src="../../images/ketua_portrait.jpg" alt="Dr. H. Ahmad Fauzi, M.B.A." class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div>
+            <h2 class="font-headline text-title-lg text-light-on-surface">Sambutan Ketua STIBIS</h2>
+            <p class="font-body text-body-sm text-light-primary font-semibold">Dr. H. Ahmad Fauzi, M.B.A.</p>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          "Kami berkomitmen memadukan ketajaman teori ekonomi dengan praktik bisnis nyata melalui kurikulum kolaboratif dan ekosistem Inkubator Bisnis kampus."
+        </p>
+      </div>
+    </section>
+
+    <!-- Visi & Misi -->
+    <section class="px-4 pb-8 flex flex-col gap-4">
+      <article class="rounded-md bg-light-primary text-light-on-primary shadow-sm p-5 flex flex-col gap-2">
+        <h2 class="font-headline text-headline-lg-mobile">Visi Kami</h2>
+        <p class="font-body text-body-md text-light-on-primary/90">
+          Menjadi perguruan tinggi bisnis terkemuka di Indonesia pada tahun 2030 yang unggul dalam manajemen, inovasi digital, dan kewirausahaan global.
+        </p>
+      </article>
+      <article class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm p-5 flex flex-col gap-2">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Misi Kami</h2>
+        <ul class="font-body text-body-md text-light-on-surface-variant flex flex-col gap-1.5 list-disc pl-5">
+          <li>Pendidikan bisnis adaptif terhadap transformasi digital.</li>
+          <li>Riset terapan yang berdampak bagi pelaku UMKM.</li>
+          <li>Akselerasi startup mahasiswa di Inkubator Bisnis.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Program Studi -->
+    <section id="program-studi" class="bg-light-surface border-y border-light-outline-variant/60 px-4 py-8 flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Program Studi</h2>
+      <div class="grid grid-cols-1 gap-4">
+        <article class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm p-5 flex flex-col gap-2">
+          <h3 class="font-headline text-title-lg text-light-on-surface">S1 Manajemen</h3>
+          <p class="font-body text-body-sm text-light-primary font-semibold">Akreditasi Unggul</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Fokus manajemen strategis, pemasaran, dan kepemimpinan korporasi.</p>
+        </article>
+        <article class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm p-5 flex flex-col gap-2">
+          <h3 class="font-headline text-title-lg text-light-on-surface">S1 Akuntansi</h3>
+          <p class="font-body text-body-sm text-light-primary font-semibold">Akreditasi Unggul</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Audit modern, perpajakan korporasi, dan sistem keuangan cloud.</p>
+        </article>
+        <article class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm p-5 flex flex-col gap-2">
+          <h3 class="font-headline text-title-lg text-light-on-surface">S1 Bisnis Digital</h3>
+          <p class="font-body text-body-sm text-light-primary font-semibold">Akreditasi Baik Sekali</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Analitika data bisnis, e-commerce, dan pengelolaan produk digital.</p>
+        </article>
+        <article class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm p-5 flex flex-col gap-2">
+          <h3 class="font-headline text-title-lg text-light-on-surface">S1 Kewirausahaan</h3>
+          <p class="font-body text-body-sm text-light-primary font-semibold">Akreditasi Baik Sekali</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Pembelajaran berbasis proyek rintisan usaha bersama mentor industri.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Fasilitas -->
+    <section id="fasilitas" class="px-4 py-8 flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Fasilitas Kampus</h2>
+      <div class="grid grid-cols-1 gap-4">
+        <article class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm overflow-hidden">
+          <img src="../../images/facility_library.jpg" alt="Perpustakaan Bisnis STIBIS" class="w-full aspect-video object-cover">
+          <div class="p-4">
+            <h3 class="font-headline text-title-md text-light-on-surface">Perpustakaan Bisnis &amp; Galeri Investasi</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-balance mt-1">Ribuan literatur ekonomi digital dan simulasi pasar modal.</p>
+          </div>
+        </article>
+        <article class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm overflow-hidden">
+          <img src="../../images/facility_incubator.jpg" alt="Co-Working Hub STIBIS" class="w-full aspect-video object-cover">
+          <div class="p-4">
+            <h3 class="font-headline text-title-md text-light-on-surface">Ruang Inkubator &amp; Co-Working Hub</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Area kerja kolaboratif, ruang mentoring, dan studio produk UMKM.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Berita & Pengumuman -->
+    <section id="berita" class="bg-light-surface border-y border-light-outline-variant/60 px-4 py-8 flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Berita Terbaru</h2>
+        <a href="#semua-berita" class="font-label text-label-md text-light-primary">Lihat Semua</a>
+      </div>
+      <div class="grid grid-cols-1 gap-4">
+        <article class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm overflow-hidden">
+          <img src="../../images/news_expo.jpg" alt="Expo Kewirausahaan" class="w-full aspect-video object-cover">
+          <div class="p-4 flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-primary tabular-nums">24 Oktober 2026</span>
+            <h3 class="font-headline text-title-md text-light-on-surface">STIBIS Gelar Expo Kewirausahaan Mahasiswa 2026</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Lebih dari 35 tim startup binaan memamerkan inovasi produk lokal.</p>
+          </div>
+        </article>
+      </div>
+
+      <div id="pengumuman" class="flex flex-col gap-3">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Pengumuman</h2>
+        <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant/60 divide-y divide-light-outline-variant/60">
+          <a href="#p1" class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary tabular-nums">26 Oktober 2026</span>
+            <span class="font-title text-title-md text-light-on-surface">Pendaftaran Beasiswa Prestasi Gelombang II</span>
+          </a>
+          <a href="#p2" class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary tabular-nums">21 Oktober 2026</span>
+            <span class="font-title text-title-md text-light-on-surface">Jadwal Ujian Tengah Semester (UTS) Ganjil</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inkubator Bisnis -->
+    <section id="inkubator" class="px-4 py-8 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Inkubator Bisnis</h2>
+        <a href="#inkubator-all" class="font-label text-label-md text-light-primary">Lihat Semua</a>
+      </div>
+      <div class="grid grid-cols-1 gap-4">
+        <a href="#s1" class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm overflow-hidden flex flex-col">
+          <img src="../../images/startup_kopi.jpg" alt="Kopi Tani Nusantara" class="w-full aspect-video object-cover">
+          <div class="p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-title-md text-light-on-surface">Kopi Tani Nusantara</h3>
+              <span class="rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container">Kuliner</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Founder: Raka Pratama</p>
+          </div>
+        </a>
+        <a href="#s2" class="rounded-md bg-light-surface border border-light-outline-variant/60 shadow-sm overflow-hidden flex flex-col">
+          <img src="../../images/startup_batik.jpg" alt="Wastra Modern" class="w-full aspect-video object-cover">
+          <div class="p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-title-md text-light-on-surface">Wastra Modern</h3>
+              <span class="rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container">Fashion</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Founder: Nadia Kusuma</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Mobile -->
+  <footer class="bg-light-primary text-light-on-primary px-4 py-8 flex flex-col gap-6">
+    <div class="flex flex-col gap-2">
+      <span class="font-headline text-title-md">Sekolah Tinggi Bisnis (STIBIS)</span>
+      <p class="font-body text-body-sm text-light-on-primary/80">Jl. Pendidikan Bisnis No. 88, Jakarta Selatan</p>
+      <p class="font-body text-body-sm text-light-on-primary/80">info@stibis.ac.id â€¢ (021) 555-0192</p>
+    </div>
+    <div class="border-t border-light-on-primary/15 pt-4 font-body text-body-sm text-light-on-primary/75">
+      &copy; 2026 Sekolah Tinggi Bisnis (STIBIS).
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
