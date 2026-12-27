@@ -5,6 +5,8 @@
         ['label' => 'Program Studi', 'route' => 'program-studi', 'active' => request()->routeIs('program-studi')],
         ['label' => 'Fasilitas', 'route' => 'fasilitas', 'active' => request()->routeIs('fasilitas')],
         ['label' => 'Berita', 'route' => 'berita.index', 'active' => request()->routeIs('berita.*')],
+        ['label' => 'Pengumuman', 'route' => 'pengumuman', 'active' => request()->routeIs('pengumuman')],
+        ['label' => 'Inkubator', 'route' => 'inkubator', 'active' => request()->routeIs('inkubator*')],
     ];
 @endphp
 

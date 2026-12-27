@@ -24,6 +24,8 @@
                     <li><a href="{{ route('program-studi') }}" class="font-body text-body-md text-white/80 transition-colors duration-state-change hover:text-light-secondary">Program Studi</a></li>
                     <li><a href="{{ route('fasilitas') }}" class="font-body text-body-md text-white/80 transition-colors duration-state-change hover:text-light-secondary">Fasilitas</a></li>
                     <li><a href="{{ route('berita.index') }}" class="font-body text-body-md text-white/80 transition-colors duration-state-change hover:text-light-secondary">Berita</a></li>
+                    <li><a href="{{ route('pengumuman') }}" class="font-body text-body-md text-white/80 transition-colors duration-state-change hover:text-light-secondary">Pengumuman</a></li>
+                    <li><a href="{{ route('inkubator') }}" class="font-body text-body-md text-white/80 transition-colors duration-state-change hover:text-light-secondary">Inkubator Bisnis</a></li>
                 </ul>
             </div>
 
