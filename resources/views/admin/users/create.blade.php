@@ -13,8 +13,8 @@
                         @error('email')<p class="mt-2 font-body text-body-sm text-light-error">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <label for="password" class="font-label text-label-md text-light-on-surface">Kata Sandi (kosongkan saat edit jika tidak diubah)</label>
-                        <input id="password" name="password" type="password" value="{{ old('password') }}" class="mt-2 w-full rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md">
+                        <label for="password" class="font-label text-label-md text-light-on-surface">Kata Sandi</label>
+                        <input id="password" name="password" type="password" class="mt-2 w-full rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md">
                         @error('password')<p class="mt-2 font-body text-body-sm text-light-error">{{ $message }}</p>@enderror
                     </div>
                     <div>

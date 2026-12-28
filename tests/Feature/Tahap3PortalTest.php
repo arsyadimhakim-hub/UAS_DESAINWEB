@@ -2,7 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\Announcement;
+use App\Models\Facility;
 use App\Models\News;
+use App\Models\Program;
 use App\Models\Startup;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -106,5 +109,33 @@ class Tahap3PortalTest extends TestCase
         $response->assertOk();
         $response->assertSee('Startup Unggulan Kampus');
         $response->assertSee('Produk Unggulan');
+    }
+
+    public function test_seluruh_halaman_crud_admin_dapat_diakses_tanpa_error_500(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $editor = User::factory()->create(['role' => 'editor']);
+
+        $news = News::factory()->create();
+        $announcement = Announcement::factory()->create();
+        $program = Program::factory()->create();
+        $facility = Facility::factory()->create();
+        $startup = Startup::factory()->create();
+
+        $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk();
+
+        foreach ([
+            ['admin.news', $news],
+            ['admin.announcements', $announcement],
+            ['admin.programs', $program],
+            ['admin.facilities', $facility],
+            ['admin.startups', $startup],
+            ['admin.users', $editor],
+        ] as [$prefix, $model]) {
+            $this->actingAs($admin)->get(route("{$prefix}.index"))->assertOk();
+            $this->actingAs($admin)->get(route("{$prefix}.create"))->assertOk();
+            $this->actingAs($admin)->get(route("{$prefix}.edit", $model))->assertOk();
+            $this->actingAs($admin)->delete(route("{$prefix}.destroy", $model))->assertRedirect(route("{$prefix}.index"));
+        }
     }
 }
