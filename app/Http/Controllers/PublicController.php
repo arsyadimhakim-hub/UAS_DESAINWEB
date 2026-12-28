@@ -18,9 +18,23 @@ class PublicController extends Controller
             'heroSlides' => $this->heroSlides(),
             'programs' => Program::query()->latest()->take(3)->get(),
             'facilities' => Facility::query()->latest()->take(3)->get(),
-            'news' => News::query()->latest('published_at')->latest()->take(3)->get(),
-            'announcements' => Announcement::query()->latest('published_at')->latest()->take(3)->get(),
-            'startups' => Startup::query()->latest()->take(3)->get(),
+            'news' => News::query()
+                ->where(fn ($query) => $query->whereNull('published_at')->orWhere('published_at', '<=', now()))
+                ->latest('published_at')
+                ->latest()
+                ->take(3)
+                ->get(),
+            'announcements' => Announcement::query()
+                ->where(fn ($query) => $query->whereNull('published_at')->orWhere('published_at', '<=', now()))
+                ->latest('published_at')
+                ->latest()
+                ->take(3)
+                ->get(),
+            'startups' => Startup::query()
+                ->orderByDesc('is_featured')
+                ->latest()
+                ->take(3)
+                ->get(),
         ]);
     }
 
@@ -140,6 +154,7 @@ class PublicController extends Controller
             })
             ->when($category !== '', fn ($query) => $query->where('category', $category))
             ->when($status !== '', fn ($query) => $query->where('status', $status))
+            ->orderByDesc('is_featured')
             ->latest()
             ->paginate(9)
             ->withQueryString();

@@ -42,7 +42,7 @@
                         <div class="mt-5 space-y-5">
                             @forelse ($related as $item)
                                 <a href="{{ route('inkubator.show', $item->slug) }}" class="group block rounded border border-light-outline-variant/60 p-4 hover:bg-light-surface-container-low">
-                                    <p class="font-label text-label-sm text-light-primary">{{ $item->category }} ? {{ $item->status }}</p>
+                                    <p class="font-label text-label-sm text-light-primary">{{ $item->category }} &bull; {{ $item->status }}</p>
                                     <h3 class="mt-1 font-headline text-title-md text-light-on-surface group-hover:text-light-primary">{{ $item->name }}</h3>
                                     <p class="mt-1 font-body text-body-sm text-light-on-surface-variant">{{ Str::limit($item->description, 70) }}</p>
                                 </a>

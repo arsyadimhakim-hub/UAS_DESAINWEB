@@ -10,9 +10,9 @@
         <table class="min-w-full divide-y divide-light-outline-variant/60 text-left">
             <thead class="bg-light-surface-container-low">
                 <tr>
-                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">title</th>
-                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">slug</th>
-                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">published_at</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Judul</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Slug</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Tanggal Publikasi</th>
                     <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Aksi</th>
                 </tr>
             </thead>

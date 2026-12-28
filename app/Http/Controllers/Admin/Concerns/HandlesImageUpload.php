@@ -9,7 +9,7 @@ trait HandlesImageUpload
 {
     protected function storeImage(UploadedFile $file, string $directory): string
     {
-        return $file->store($directory, config('filesystems.default'));
+        return $file->storePublicly($directory, config('filesystems.default'));
     }
 
     protected function deleteImage(?string $path): void

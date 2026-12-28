@@ -197,9 +197,12 @@
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="inline-flex items-center rounded-full bg-light-secondary-container px-3 py-1 font-label text-label-sm text-light-on-secondary-container">{{ $startup->category }}</span>
                                 <span class="inline-flex items-center rounded-full {{ $startup->status === 'Berkembang' ? 'bg-success-container text-on-success-container' : ($startup->status === 'Berjalan' ? 'bg-warning-container text-on-warning-container' : 'bg-light-primary-container text-light-on-primary-container') }} px-3 py-1 font-label text-label-sm">{{ $startup->status }}</span>
+                                @if ($startup->is_featured)
+                                    <span class="inline-flex items-center rounded-full bg-navy px-3 py-1 font-label text-label-sm text-light-secondary">Unggulan</span>
+                                @endif
                             </div>
                             <h3 class="mt-4 font-headline text-title-lg text-light-on-surface">{{ $startup->name }}</h3>
-                            <p class="mt-1 font-body text-body-sm text-light-outline">{{ $startup->founder }}</p>
+                            <p class="mt-1 font-body text-body-sm text-light-outline">{{ $startup->product_name }} &bull; {{ $startup->founder }}</p>
                             <p class="mt-3 font-body text-body-md text-light-on-surface-variant">{{ Str::limit($startup->description, 110) }}</p>
                             <a href="{{ route('inkubator.show', $startup->slug) }}" class="mt-4 inline-flex items-center gap-2 font-label text-label-md text-light-primary hover:underline">Lihat Detail <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
                         </div>

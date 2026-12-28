@@ -12,19 +12,41 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-light-background text-light-on-background font-body antialiased">
+<body class="min-h-screen bg-light-background text-light-on-background font-body antialiased" x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false">
     <div class="min-h-screen lg:flex">
-        <aside class="border-b border-light-outline-variant/60 bg-light-surface lg:fixed lg:inset-y-0 lg:w-72 lg:border-r lg:border-b-0">
-            <div class="flex h-20 items-center gap-3 border-b border-light-outline-variant/60 px-6">
-                <div class="flex h-10 w-10 items-center justify-center rounded bg-light-primary text-light-on-primary shadow-sm">
-                    <span class="font-display text-title-lg leading-none">S</span>
+        <div
+            class="fixed inset-0 z-40 bg-navy/50 lg:hidden"
+            x-show="sidebarOpen"
+            x-transition.opacity
+            @click="sidebarOpen = false"
+            x-cloak
+            aria-hidden="true"
+        ></div>
+
+        <aside
+            class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-light-outline-variant/60 bg-light-surface transition-transform duration-200 lg:translate-x-0"
+            :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+        >
+            <div class="flex h-20 items-center justify-between gap-3 border-b border-light-outline-variant/60 px-6">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded bg-light-primary text-light-on-primary shadow-sm">
+                        <span class="font-display text-title-lg leading-none">S</span>
+                    </div>
+                    <div class="leading-tight">
+                        <p class="font-display text-[18px] font-bold tracking-[-0.2px] text-light-primary">STIBIS</p>
+                        <p class="font-label text-[11px] font-semibold tracking-[0.3px] text-light-on-surface-variant">Panel Admin</p>
+                    </div>
                 </div>
-                <div class="leading-tight">
-                    <p class="font-display text-[18px] font-bold tracking-[-0.2px] text-light-primary">STIBIS</p>
-                    <p class="font-label text-[11px] font-semibold tracking-[0.3px] text-light-on-surface-variant">Panel Admin</p>
-                </div>
+                <button
+                    type="button"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded border border-light-outline-variant text-light-on-surface-variant lg:hidden"
+                    @click="sidebarOpen = false"
+                    aria-label="Tutup sidebar"
+                >
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
             </div>
-            <nav class="space-y-1 p-4">
+            <nav class="flex-1 space-y-1 overflow-y-auto p-4">
                 @php
                     $links = [
                         ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'icon' => 'dashboard', 'show' => true],
@@ -38,7 +60,7 @@
                 @endphp
                 @foreach ($links as $link)
                     @if ($link['show'])
-                        <a href="{{ route($link['route']) }}" class="flex items-center gap-3 rounded px-3 py-2.5 font-label text-label-lg {{ request()->routeIs(str_replace('.index','.*',$link['route'])) || request()->routeIs($link['route']) ? 'bg-light-primary-container text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary' }}">
+                        <a href="{{ route($link['route']) }}" @click="sidebarOpen = false" class="flex items-center gap-3 rounded px-3 py-2.5 font-label text-label-lg {{ request()->routeIs(str_replace('.index','.*',$link['route'])) || request()->routeIs($link['route']) ? 'bg-light-primary-container text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary' }}">
                             <span class="material-symbols-outlined text-[20px]">{{ $link['icon'] }}</span>
                             <span>{{ $link['label'] }}</span>
                         </a>
@@ -62,10 +84,20 @@
 
         <div class="flex-1 lg:pl-72">
             <header class="border-b border-light-outline-variant/60 bg-light-surface">
-                <div class="flex items-center justify-between gap-4 px-6 py-5">
-                    <div>
-                        <p class="font-body text-body-sm text-light-on-surface-variant">Panel Admin STIBIS</p>
-                        <h1 class="font-headline text-headline-sm text-light-on-surface">{{ $title }}</h1>
+                <div class="flex items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5">
+                    <div class="flex items-center gap-3">
+                        <button
+                            type="button"
+                            class="inline-flex h-10 w-10 items-center justify-center rounded border border-light-outline-variant bg-light-surface text-light-on-surface lg:hidden"
+                            @click="sidebarOpen = true"
+                            aria-label="Buka menu panel admin"
+                        >
+                            <span class="material-symbols-outlined text-[22px]">menu</span>
+                        </button>
+                        <div>
+                            <p class="font-body text-body-sm text-light-on-surface-variant">Panel Admin STIBIS</p>
+                            <h1 class="font-headline text-headline-sm text-light-on-surface">{{ $title }}</h1>
+                        </div>
                     </div>
                     <div class="text-right">
                         <p class="font-label text-label-md text-light-on-surface">{{ auth()->user()->name }}</p>
@@ -74,7 +106,7 @@
                 </div>
             </header>
 
-            <main class="p-6">
+            <main class="p-4 sm:p-6">
                 @if (session('status'))
                     <div class="mb-6 rounded border border-success/20 bg-success-container px-4 py-3 font-body text-body-md text-on-success-container">
                         {{ session('status') }}

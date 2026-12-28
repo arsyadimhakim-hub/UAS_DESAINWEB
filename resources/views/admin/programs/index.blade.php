@@ -10,9 +10,9 @@
         <table class="min-w-full divide-y divide-light-outline-variant/60 text-left">
             <thead class="bg-light-surface-container-low">
                 <tr>
-                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">name</th>
-                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">degree</th>
-                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">accreditation</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Nama Program</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Jenjang</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Akreditasi</th>
                     <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Aksi</th>
                 </tr>
             </thead>

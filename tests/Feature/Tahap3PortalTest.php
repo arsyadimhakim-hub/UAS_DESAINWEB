@@ -86,4 +86,25 @@ class Tahap3PortalTest extends TestCase
         $detail->assertSee('Bakso Sehat');
         $detail->assertSee('Riko');
     }
+
+    public function test_beranda_memprioritaskan_startup_unggulan(): void
+    {
+        Startup::factory()->count(3)->create([
+            'is_featured' => false,
+            'created_at' => now(),
+        ]);
+
+        Startup::factory()->create([
+            'name' => 'Startup Unggulan Kampus',
+            'slug' => 'startup-unggulan-kampus',
+            'product_name' => 'Produk Unggulan',
+            'is_featured' => true,
+            'created_at' => now()->subDays(5),
+        ]);
+
+        $response = $this->get(route('home'));
+        $response->assertOk();
+        $response->assertSee('Startup Unggulan Kampus');
+        $response->assertSee('Produk Unggulan');
+    }
 }

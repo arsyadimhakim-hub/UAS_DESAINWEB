@@ -24,6 +24,8 @@ class DashboardController extends Controller
                 'startups' => Startup::count(),
                 'users' => User::count(),
             ],
+            'recentStartups' => Startup::query()->latest()->take(5)->get(),
+            'recentNews' => News::query()->latest()->take(5)->get(),
         ]);
     }
 }

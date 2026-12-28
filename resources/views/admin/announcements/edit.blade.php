@@ -20,7 +20,7 @@
                     </div>
                     <div>
                         <label for="published_at" class="font-label text-label-md text-light-on-surface">Tanggal Publikasi</label>
-                        <input id="published_at" name="published_at" type="datetime-local" value="{{ old('published_at', $announcement->published_at) }}" class="mt-2 w-full rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md">
+                        <input id="published_at" name="published_at" type="datetime-local" value="{{ old('published_at', $announcement->published_at?->format('Y-m-d\TH:i')) }}" class="mt-2 w-full rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md">
                         @error('published_at')<p class="mt-2 font-body text-body-sm text-light-error">{{ $message }}</p>@enderror
                     </div>
             <div class="flex items-center gap-3 pt-2">
